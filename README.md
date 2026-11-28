@@ -1,5 +1,11 @@
 # Blogger MCP
 
+A Model Context Protocol (MCP) server for listing Blogger blogs and pages and saving posts as drafts from ChatGPT. Each user connects their Google account and grants Blogger access. The server encrypts refresh tokens and associates them with the user's hosting identity.
+
+See [INSTALL](INSTALL) for deployment, [NEWS](NEWS) for release notes, and [Public pages](blogger-mcp-public-pages.md) for the website, support, privacy policy, and terms. The project is licensed under [MIT](LICENSE).
+
+## Español
+
 Servidor MCP para consultar blogs y páginas de Blogger y guardar entradas como
 borradores desde ChatGPT. Cada usuario vincula su cuenta de Google y concede el
 permiso de escritura de Blogger. El servidor guarda el token de renovación
