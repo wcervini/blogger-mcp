@@ -1,4 +1,4 @@
-a # Blogger MCP
+# Blogger MCP
 
 Connect your Google account to manage Blogger drafts from ChatGPT. Blogger MCP is free to use and has no in-plugin purchases.
 
@@ -73,3 +73,23 @@ The plugin saves new posts as drafts. Review the destination blog and the draft 
 ## Disconnecting
 
 You can stop using Blogger MCP at any time. Use the connection page to disconnect the account and Google Account settings to revoke the permission.
+
+---
+
+## Español
+
+### Blogger MCP
+
+Conecta tu cuenta de Google para consultar tus blogs y páginas de Blogger y guardar entradas como borradores desde ChatGPT. El complemento es gratuito y está en pruebas privadas. Lo mantiene Walter Cervini Colli.
+
+### Soporte
+
+Abre la [página de conexión](https://tecnobyte-conector-blogger.alpinemotor17.chatgpt.site/), pulsa **Conectar con Google** y elige la cuenta que tiene acceso a tu blog. Durante las pruebas, la cuenta debe estar registrada como usuaria de prueba. Para crear borradores necesita permiso de escritura en ese blog. Si una solicitud agota el tiempo de espera, comprueba tus borradores antes de reintentar. Puedes comunicar incidencias generales en [GitHub](https://github.com/wcervini/blogger-mcp/issues) sin compartir credenciales ni contenido privado.
+
+### Privacidad
+
+El complemento almacena el token de renovación cifrado y asociado al identificador de tu cuenta en el alojamiento. Usa ese token para obtener acceso a Blogger. Las consultas devuelven a ChatGPT los identificadores, nombres o títulos y enlaces. Al crear un borrador, el complemento envía a Blogger el identificador del blog, el título y el contenido. Al desvincular la cuenta se elimina la conexión almacenada y las solicitudes de autorización pendientes. También puedes revocar el permiso en tu [cuenta de Google](https://myaccount.google.com/connections). Los borradores ya creados permanecen en Blogger.
+
+### Términos de uso
+
+Usa el complemento únicamente con cuentas y blogs a los que tengas acceso autorizado. Eres responsable del contenido que solicites guardar. Revisa el blog de destino y el borrador antes de publicarlo. Google y OpenAI prestan sus servicios conforme a sus propias condiciones. Puedes dejar de utilizar el complemento y desvincular tu cuenta en cualquier momento.
