@@ -1,0 +1,6 @@
+0.1.0
+
+* Consulta de blogs y páginas.
+* Vinculación individual mediante OAuth 2.0 y PKCE.
+* Creación de borradores de Blogger con permiso de escritura.
+* Flujo verificado con un proveedor simulado. Pendiente la prueba con Google.

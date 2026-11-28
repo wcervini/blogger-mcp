@@ -1,0 +1,28 @@
+INSTALACIÓN
+
+Requisitos de compilación: Node.js 22 o posterior y GNU Make.
+Ejecuta make check para comprobar la sintaxis y make para generar dist/.
+
+El servidor requiere un Worker con D1 y un alojamiento que autentique al
+usuario y emita oai-authenticated-user-id tras eliminar cualquier valor de
+esa cabecera que llegue del cliente. La base D1 usa el binding DB. Aplica la
+migración SQL de drizzle/ antes de servir peticiones.
+
+Configura estas variables en el entorno de producción:
+
+  BLOGGER_ORIGIN         Origen HTTPS del servidor, sin barra final
+  GOOGLE_CLIENT_ID       Identificador del cliente OAuth de tipo web
+  GOOGLE_CLIENT_SECRET   Secreto del cliente OAuth
+  BLOGGER_TOKEN_KEY      Clave aleatoria de 32 bytes en hexadecimal
+
+Genera la clave con openssl rand -hex 32 e introdúcela directamente en el
+gestor de secretos del alojamiento. Conserva la clave mientras existan
+conexiones cifradas con ella.
+
+Habilita Blogger API en Google Cloud y registra BLOGGER_ORIGIN seguido de
+/google-callback como URI de redirección. Configura el consentimiento para
+https://www.googleapis.com/auth/blogger. Añade cuentas de prueba durante el
+desarrollo y completa los requisitos de Google antes del acceso general.
+
+Sirve dist/server/index.js y registra /mcp como endpoint en el cliente
+compatible. El usuario abre la página raíz y elige Conectar con Google.
