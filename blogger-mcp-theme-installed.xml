@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html b:layoutsVersion='3' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width,initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<title><data:blog.pageTitle/></title>
+<script>
+(function(){try{var r=document.documentElement;r.dataset.theme=localStorage.getItem('blogger-mcp-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.lang=localStorage.getItem('blogger-mcp-language')==='es'?'es':'en';}catch(e){}})();
+</script>
+<b:skin><![CDATA[
+:root{color-scheme:light;--bg:#fffdf8;--ink:#252521;--muted:#585852;--line:#dcdad1;--panel:#f1efe6;--accent:#a83b23;--tile:#fffefa}
+:root[data-theme=dark]{color-scheme:dark;--bg:#191917;--ink:#f6f0e7;--muted:#c5bdb1;--line:#49453f;--panel:#262521;--accent:#ff9e80;--tile:#201f1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:inherit}button,select{font:inherit;color:inherit}button,select,.secondary{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[lang=es] [data-en],[lang=en] [data-es]{display:none!important}.wrap{width:min(100% - 2.5rem,1080px);margin:auto}
+.top{border-bottom:1px solid var(--line)}.top .wrap,.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1rem}.brand{font-weight:800;letter-spacing:-.04em;text-decoration:none;font-size:1.25rem}.brand::before{content:'B';display:inline-grid;place-items:center;width:1.75rem;height:1.75rem;margin-right:.5rem;background:var(--accent);color:var(--bg);border-radius:5px}.nav,.controls,.actions{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}.nav a,.footer a{text-underline-offset:.22em}
+.hero{padding:clamp(3.5rem,10vw,7.5rem) 0}.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(2rem,6vw,5rem)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em;margin:0 0 1rem}h1{font-size:clamp(3rem,7.5vw,6rem);max-width:12ch}h2{font-size:clamp(2rem,4.8vw,3.4rem)}h3{font-size:1.4rem}.accent{color:var(--accent)}.lead{color:var(--muted);max-width:42ch;font-size:1.12rem}.actions{margin-top:1.6rem}.primary,.secondary{display:inline-block;text-decoration:none;font-weight:700}.primary{background:var(--accent);color:var(--bg);border-radius:8px;padding:.65rem .95rem}.note{color:var(--muted);font-size:.92rem}
+.demo,.card{border:1px solid var(--line);border-radius:16px;padding:1.5rem;background:var(--tile)}.demo{background:var(--panel);padding:clamp(1rem,4vw,2.5rem)}.demo blockquote{margin:0 0 1rem;background:var(--tile);border-radius:10px;padding:1rem}.demo p{margin:0;color:var(--muted)}.features{background:var(--panel);padding:4rem 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.card p{margin-bottom:0;color:var(--muted)}.faq,.article{padding:4rem 0}.article{max-width:75ch}.home-article{display:none}.static-pages:empty{display:none}.static-pages:has(article) + .section{display:none}.article h1{font-size:clamp(2.5rem,6vw,4rem);max-width:none}.article h2{font-size:1.65rem;margin-top:2rem}.faq details{border-bottom:1px solid var(--line);padding:1rem 0}.faq summary{font-weight:700;cursor:pointer}.footer{background:#232320;color:#fff8eb}.footer a{color:inherit}
+@media(max-width:720px){.hero-grid,.cards{grid-template-columns:1fr}.top .wrap{align-items:flex-start}.top .nav{order:3;width:100%}.controls{gap:.35rem}}
+]]></b:skin>
+</head>
+<body>
+<header class='top'><div class='wrap'>
+<a class='brand' href='/'>Blogger MCP</a>
+<nav aria-label='Navigation' class='nav'><a href='/p/support.html'><span data-en=''>Support</span><span data-es=''>Soporte</span></a><a href='https://github.com/wcervini/blogger-mcp'>GitHub</a></nav>
+<div class='controls'><button id='theme-toggle' type='button'>◐ <span data-en=''>Theme</span><span data-es=''>Tema</span></button><select aria-label='Language / Idioma' id='language-select'><option value='en'>🇬🇧 English</option><option value='es'>🇪🇸 Español</option></select></div>
+</div></header>
+<b:if cond='data:view.isHomepage'>
+<main>
+<section class='hero'><div class='wrap hero-grid'>
+<div><h1><span data-en=''>Manage your Blogger drafts <span class='accent'>from ChatGPT.</span></span><span data-es=''>Gestiona tus borradores de Blogger <span class='accent'>desde ChatGPT.</span></span></h1>
+<p class='lead'><span data-en=''>Connect your Google account to browse your blogs and pages and save new posts as drafts.</span><span data-es=''>Conecta tu cuenta de Google para consultar tus blogs y páginas y guardar nuevas entradas como borradores.</span></p>
+<div class='actions'><a class='primary' href='https://tecnobyte-conector-blogger.alpinemotor17.chatgpt.site/'><span data-en=''>Connect Blogger</span><span data-es=''>Conectar Blogger</span></a><a class='secondary' href='/p/blogger-mcp.html'><span data-en=''>How it works</span><span data-es=''>Cómo funciona</span></a></div>
+<p class='note'><span data-en=''>The plugin is currently in private testing.</span><span data-es=''>El complemento está en pruebas privadas.</span></p></div>
+<div class='demo'><blockquote><span data-en=''>“Save this text as a draft in my blog.”</span><span data-es=''>«Guarda este texto como borrador en mi blog».</span></blockquote><p><span data-en=''>Example prompt in ChatGPT</span><span data-es=''>Ejemplo de solicitud en ChatGPT</span></p></div>
+</div></section>
+<section class='features'><div class='wrap'>
+<h2><span data-en=''>Your Blogger workspace, from chat.</span><span data-es=''>Tu espacio de Blogger, desde el chat.</span></h2>
+<div class='cards'>
+<div class='card'><h3><span data-en=''>List blogs</span><span data-es=''>Lista tus blogs</span></h3><p><span data-en=''>Find the blogs linked to your Google account.</span><span data-es=''>Encuentra los blogs vinculados a tu cuenta de Google.</span></p></div>
+<div class='card'><h3><span data-en=''>Browse pages</span><span data-es=''>Consulta páginas</span></h3><p><span data-en=''>See the titles and links of your Blogger pages.</span><span data-es=''>Consulta los títulos y enlaces de tus páginas.</span></p></div>
+<div class='card'><h3><span data-en=''>Save drafts</span><span data-es=''>Guarda borradores</span></h3><p><span data-en=''>Send a draft to Blogger and review it there.</span><span data-es=''>Envía un borrador a Blogger y revísalo allí.</span></p></div>
+</div></div></section>
+<section class='faq wrap'><h2><span data-en=''>Frequently asked questions</span><span data-es=''>Preguntas frecuentes</span></h2>
+<details><summary><span data-en=''>Which account should I connect?</span><span data-es=''>¿Qué cuenta debo conectar?</span></summary><p><span data-en=''>Choose the Google account you use for Blogger and grant the requested permission.</span><span data-es=''>Elige la cuenta de Google con la que usas Blogger y concede el permiso solicitado.</span></p></details>
+<details><summary><span data-en=''>What access do I need to save a draft?</span><span data-es=''>¿Qué acceso necesito para guardar un borrador?</span></summary><p><span data-en=''>Your Google account needs permission to write to the selected blog.</span><span data-es=''>Tu cuenta de Google necesita permiso de escritura en el blog elegido.</span></p></details>
+<details><summary><span data-en=''>How do I disconnect?</span><span data-es=''>¿Cómo desvinculo mi cuenta?</span></summary><p><span data-en=''>Open the connection page and choose Disconnect account.</span><span data-es=''>Abre la página de conexión y selecciona Desvincular cuenta.</span></p></details>
+</section>
+</main>
+</b:if>
+<div class='wrap article'><b:class cond='data:view.isHomepage' name='home-article'/>
+<div class='static-pages' lang='en'><b:if cond='data:blog.pageName == &quot;Blogger MCP&quot;'><article><h1>Blogger MCP</h1><p>Connect your Google account to manage Blogger drafts from ChatGPT. Blogger MCP is free to use and has no in-plugin purchases.</p>
+<h2>What you can do</h2>
+<ul><li>List the blogs linked to your Google account.</li><li>List the pages of a Blogger blog.</li><li>Save a new post as a draft in a blog where you have write access.</li></ul>
+<h2>Connect your account</h2>
+<ol><li>Open <a href="https://tecnobyte-conector-blogger.alpinemotor17.chatgpt.site/">Blogger MCP</a>.</li><li>Select <strong>Connect with Google</strong> and choose the account you use for Blogger.</li><li>Review Google's requested Blogger permission and authorize it.</li><li>Return to ChatGPT and ask “List my Blogger blogs” or “Save this text as a draft in my blog.”</li></ol>
+<p>Blogger MCP is currently in private testing. Walter Cervini Colli develops and maintains the plugin.</p></article></b:if>
+<b:if cond='data:blog.pageName == &quot;Support&quot;'><article><h1>Support</h1><h2>I cannot connect my Google account</h2>
+<p>Open the <a href="https://tecnobyte-conector-blogger.alpinemotor17.chatgpt.site/">Blogger MCP connection page</a> and select the Google account that has access to your blog. During private testing, the Google account must be registered as a test user.</p>
+<h2>I cannot save a draft</h2>
+<p>Check that the selected account has permission to write to the blog. If a request times out, check your Blogger drafts before trying again to avoid creating a duplicate.</p>
+<h2>Disconnect or change accounts</h2>
+<p>Open the connection page and select <strong>Disconnect account</strong> or <strong>Change Google account</strong>. You can also revoke the app's access from <a href="https://myaccount.google.com/connections">Google Account connections</a>.</p>
+<h2>Report a problem</h2>
+<p>Use the <a href="https://github.com/wcervini/blogger-mcp">Blogger MCP GitHub repository</a> to report a general issue. Include the action you tried and the error message. Keep passwords, OAuth credentials, tokens and private blog content out of public issues.</p></article></b:if>
+<b:if cond='data:blog.pageName == &quot;Privacy Policy&quot;'><article><h1>Privacy Policy</h1><p>Walter Cervini Colli operates Blogger MCP. This policy describes how the plugin handles data when you connect a Blogger account and use its tools.</p>
+<h2>Account connection</h2>
+<p>Google asks you to grant Blogger access. The plugin uses Google's authorization code to obtain an access token and a refresh token. It stores the refresh token encrypted and associates it with your account identifier from the hosting platform. The plugin uses it to obtain access tokens for requests to Blogger.</p>
+<h2>Blog information and drafts</h2>
+<p>When you request a list of blogs or pages, the plugin retrieves the relevant identifiers, names or titles, and links from Blogger and returns them to ChatGPT. When you request a draft, the plugin sends the chosen blog identifier, title and draft content to Blogger. Blogger stores the draft in the selected blog. ChatGPT and Google handle data through their respective services.</p>
+<h2>Disconnecting and revoking access</h2>
+<p>The plugin keeps the encrypted refresh token while your account is linked. Selecting <strong>Disconnect account</strong> removes the stored connection and any pending authorization requests for your account. You can separately revoke the permission through <a href="https://myaccount.google.com/connections">Google Account connections</a>. Drafts already saved remain in your Blogger account and can be managed in Blogger.</p></article></b:if>
+<b:if cond='data:blog.pageName == &quot;Terms of Service&quot;'><article><h1>Terms of Service</h1><p>Blogger MCP is a free plugin maintained by Walter Cervini Colli. It helps you list Blogger blogs and pages and create draft posts through ChatGPT.</p>
+<h2>Using the plugin</h2>
+<p>Use Blogger MCP only with accounts and blogs you are authorized to access. You are responsible for the content you ask the plugin to save and for complying with the rules that apply to it. Google and OpenAI provide their services under their own terms.</p>
+<h2>Drafts</h2>
+<p>The plugin saves new posts as drafts. Review the destination blog and the draft in Blogger before publishing it. If ChatGPT does not confirm a write, check Blogger before submitting the same request again.</p>
+<h2>Disconnecting</h2>
+<p>You can stop using Blogger MCP at any time. Use the connection page to disconnect the account and Google Account settings to revoke the permission.</p></article></b:if></div>
+<b:section id='main' maxwidgets='1' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+<b:includable id='main'>
+
+<main lang='en'><b:loop values='data:posts' var='post'><article><h1><data:post.title/></h1><data:post.body/></article></b:loop></main>
+</b:includable>
+</b:widget>
+</b:section>
+</div>
+<footer class='footer'><div class='wrap'><span>Blogger MCP · Walter Cervini Colli</span><nav aria-label='Support and policies' class='nav'><a href='/p/support.html'>Support</a><a href='/p/privacy-policy.html'>Privacy Policy</a><a href='/p/terms-of-service.html'>Terms of Service</a></nav></div></footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  const theme = document.querySelector('#theme-toggle');
+  const language = document.querySelector('#language-select');
+  language.value = root.lang === 'es' ? 'es' : 'en';
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+  function updateThemeLabel() {
+    const dark = root.dataset.theme === 'dark';
+    theme.setAttribute('aria-pressed', String(dark));
+    theme.setAttribute('aria-label', root.lang === 'es' ? 'Modo oscuro' : 'Dark mode');
+  }
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    save('blogger-mcp-theme', root.dataset.theme);
+    updateThemeLabel();
+  });
+  language.addEventListener('change', () => {
+    root.lang = language.value;
+    save('blogger-mcp-language', language.value);
+    updateThemeLabel();
+  });
+  updateThemeLabel();
+})();
+</script>
+</body>
+</html>
