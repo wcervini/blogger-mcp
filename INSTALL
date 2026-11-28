@@ -1,3 +1,28 @@
+INSTALLATION
+
+Build requirements: Node.js 22 or later and GNU Make.
+Run make check to validate syntax and make to build dist/.
+
+Deploy the Worker behind a trusted host that authenticates callers and
+sets oai-authenticated-user-id after removing any value sent by the
+client. Bind D1 as DB and apply the SQL migration in drizzle/.
+
+Set BLOGGER_ORIGIN to the HTTPS origin without a trailing slash.
+Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to the Google web OAuth
+client credentials. Generate BLOGGER_TOKEN_KEY with openssl rand -hex 32.
+Store secrets in the hosting environment and retain the encryption key
+while it protects existing connections.
+
+Enable the Blogger API in Google Cloud and register the HTTPS origin
+followed by /google-callback as the redirect URI. Request the scope
+https://www.googleapis.com/auth/blogger and register test accounts while
+the Google OAuth app is in testing.
+
+Serve dist/server/index.js. Register /mcp with a compatible client.
+Users link their account from the root page via Connect with Google.
+
+ESPAÑOL
+
 INSTALACIÓN
 
 Requisitos de compilación: Node.js 22 o posterior y GNU Make.
