@@ -1,6 +1,15 @@
 0.1.0
 
+* List Blogger blogs and pages.
+* Connect individual accounts using OAuth 2.0 and PKCE.
+* Save posts as Blogger drafts with write access.
+* Verified blog and page listing and draft creation with a real Blogger account.
+
+ESPAÑOL
+
+0.1.0
+
 * Consulta de blogs y páginas.
 * Vinculación individual mediante OAuth 2.0 y PKCE.
 * Creación de borradores de Blogger con permiso de escritura.
-* Flujo verificado con un proveedor simulado. Pendiente la prueba con Google.
+* Verificada la consulta de blogs y páginas y la creación de borradores con una cuenta real de Blogger.
