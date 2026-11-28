@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "cli": "",
+  "project": "",
+  "skills": {
+    "caveman-commit": {
+      "target": "/home/underghround/.skills/caveman-commit",
+      "linked_at": "2026-11-28T05:28:00+00:00"
+    }
+  }
+}
