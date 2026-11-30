@@ -2,3 +2,8 @@ dist/
 .env
 .env.*
 .dev.vars
+node_modules
+worker.bundle.mjs
+client_secret_*.json
+*.mp4
+*.mp3
