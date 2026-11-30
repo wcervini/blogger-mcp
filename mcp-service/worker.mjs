@@ -10,10 +10,11 @@ const bloggerScope = "https://www.googleapis.com/auth/blogger";
 const accessScope = "blogger:manage";
 const escape = value => String(value).replace(/[&<>"']/g, char => "&#" + char.charCodeAt(0) + ";");
 
-function redirect(headers, location) {
+function redirect(headers, location, status = 302) {
   headers.set("Location", location);
+  headers.set("Cache-Control", "no-store");
   headers.set("Referrer-Policy", "no-referrer");
-  return new Response(null, {status: 302, headers});
+  return new Response(null, {status, headers});
 }
 
 const defaultHandler = {
@@ -41,6 +42,7 @@ const defaultHandler = {
         const client = await oauth.describeConsent(pending);
         const consent = await oauth.beginConsent(pending);
         consent.headers.set("Content-Type", "text/html; charset=utf-8");
+        consent.headers.set("Vary", "Accept-Language");
         const nonce = crypto.randomUUID();
         consent.headers.set("Content-Security-Policy", `default-src 'none'; style-src 'nonce-${nonce}'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'; base-uri 'none'`);
         const es = /^es(?:[-;,]|$)/i.test(request.headers.get("Accept-Language") ?? "");
@@ -104,7 +106,7 @@ ${client.redirectIsLoopback ? `<p>${t("Only continue if you started this connect
           scope: "openid email " + bloggerScope, access_type: "offline", prompt: "consent select_account",
           state: pending.state, code_challenge: challenge, code_challenge_method: "S256"
         });
-        return redirect(pending.headers, google);
+        return redirect(pending.headers, google, 303);
       }
       if (url.pathname === "/oauth/google/callback" && request.method === "GET") {
         const pending = await oauth.finishUpstream(request);
@@ -127,7 +129,7 @@ ${client.redirectIsLoopback ? `<p>${t("Only continue if you started this connect
           "INSERT INTO blogger_connections (user_id, encrypted_token, email, scope) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET encrypted_token = excluded.encrypted_token, email = excluded.email, scope = excluded.scope WHERE blogger_connections.revocation_pending = 0"
         ).bind(sub, encrypted, email, token.scope).run();
         if (saved.meta.changes === 0) {
-          return new Response("Finish disconnecting the existing Blogger connection before reconnecting.", {status: 409, headers: pending.headers});
+          return redirect(pending.headers, authorizationErrorRedirect(pending.request, "temporarily_unavailable"));
         }
         const result = await oauth.completeAuthorization({request: pending.request, userId: sub, metadata: {}, scope: pending.request.scope, props: {userId: sub}});
         return redirect(pending.headers, result.redirectTo);
@@ -146,7 +148,7 @@ export default new OAuthProvider({
   apiRoute: "/mcp",
   apiHandler: {
     async fetch(request, env, ctx) {
-      if (!ctx.props?.userId || !ctx.auth?.scope.includes(accessScope)) return new Response(null, {status: 403});
+      if (!ctx.props?.userId || !ctx.auth?.scope?.includes(accessScope)) return new Response(null, {status: 403});
       if (!enabled(env)) return new Response(null, {status: 503});
       return handleMcp(request, env, ctx.props.userId);
     }
