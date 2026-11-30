@@ -71,7 +71,7 @@ Rutas: `/mcp` (API), `/authorize` (consentimiento), `/oauth/google/callback`, `/
 - Timeouts de red: 10 s.
 - El contenido se escapa HTML y los saltos de línea se convierten a `<br>`.
 - Toda mutación exige `confirmar: true`; `crear_borrador` incluido.
-- Las tres listas aceptan y devuelven `token_pagina` cuando hay más resultados.
+- `listar_paginas` y `listar_entradas` aceptan y devuelven `token_pagina`; `listar_blogs` no pagina (BlogList no incluye `nextPageToken`).
 - `estado` se normaliza a `publicado`, `borrador` o `programado` en crear y editar.
 - Un 401 de Blogger se traduce a un mensaje de reconexión.
 

@@ -18,7 +18,7 @@ const tools = [
   {
     name: "listar_blogs",
     description: "Lista los blogs de la cuenta de Google que tú has conectado.",
-    inputSchema: { type: "object", properties: { token_pagina: { type: "string", maxLength: 2048 } }, additionalProperties: false },
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true }
   },
   {
@@ -139,7 +139,12 @@ async function bloggerRequest(accessToken, path, method = "GET", body) {
   const result = await fetch("https://www.googleapis.com/blogger/v3/" + path, options);
   if (result.status === 401) throw new Error("Google rechazó el token de acceso. Vuelve a conectar tu cuenta.");
   if (result.status === 403) throw new Error("Google o Blogger denegó la operación. Revisa tu rol en ese blog y los permisos de la aplicación.");
-  if (!result.ok) throw new Error(`Blogger devolvió HTTP ${result.status}.`);
+  if (!result.ok) {
+    const detail = await result.json().catch(() => null);
+    const apiMessage = typeof detail?.error?.message === "string"
+      ? detail.error.message.replace(/\s+/g, " ").slice(0, 200) : "";
+    throw new Error(`Blogger devolvió HTTP ${result.status}${apiMessage ? ": " + apiMessage : "."}`);
+  }
   return result.json();
 }
 
@@ -178,7 +183,7 @@ async function callTool(params, env, user) {
     }
   }
   if (edit && args.modo !== undefined && !["agregar", "reemplazar"].includes(args.modo)) throw new Error("Modo de edición inválido.");
-  if (["listar_blogs", "listar_paginas", "listar_entradas"].includes(name) && args.token_pagina !== undefined &&
+  if (["listar_paginas", "listar_entradas"].includes(name) && args.token_pagina !== undefined &&
       (typeof args.token_pagina !== "string" || args.token_pagina.length > 2048)) throw new Error("Token de paginación inválido.");
   if (!configured(env)) throw new Error("Falta configurar el cliente OAuth de Google para el complemento.");
   const connection = await env.DB.prepare("SELECT encrypted_token, revocation_pending FROM blogger_connections WHERE user_id = ?").bind(user).first();
@@ -216,10 +221,13 @@ async function callTool(params, env, user) {
     listar_paginas: "items(id,title,url)",
     listar_entradas: "items(id,title,url,status)"
   };
-  const listQuery = new URLSearchParams({ maxResults: "25", fields: listFields[name] + ",nextPageToken" });
+  // blogs.listByUser no admite maxResults ni pageToken y BlogList no tiene nextPageToken.
+  const paginated = name !== "listar_blogs";
+  const listQuery = new URLSearchParams({ fields: listFields[name] + (paginated ? ",nextPageToken" : "") });
+  if (paginated) listQuery.set("maxResults", "25");
   if (name === "listar_entradas") listQuery.set("view", "ADMIN");
   if (name === "listar_paginas" || name === "listar_entradas") listQuery.set("fetchBodies", "false");
-  if (args.token_pagina) listQuery.set("pageToken", args.token_pagina);
+  if (paginated && args.token_pagina) listQuery.set("pageToken", args.token_pagina);
   const paths = {
     listar_blogs: "users/self/blogs",
     listar_paginas: `blogs/${blog}/pages`,
