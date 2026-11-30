@@ -1,5 +1,8 @@
 INSTALLATION
 
+Note: this file covers the legacy standalone Worker in worker.mjs. The
+deployed Cloudflare service is documented in mcp-service/README.md.
+
 Build requirements: Node.js 22 or later and GNU Make.
 Run make check to validate syntax and make to build dist/.
 
@@ -24,6 +27,9 @@ Users link their account from the root page via Connect with Google.
 ESPAÑOL
 
 INSTALACIÓN
+
+Nota: este archivo describe el Worker autónomo heredado (worker.mjs). El
+servicio desplegado en Cloudflare está documentado en mcp-service/README.md.
 
 Requisitos de compilación: Node.js 22 o posterior y GNU Make.
 Ejecuta make check para comprobar la sintaxis y make para generar dist/.
