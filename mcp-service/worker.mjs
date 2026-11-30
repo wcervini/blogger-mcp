@@ -1,8 +1,11 @@
 import { OAuthProvider, authorizationErrorRedirect, AuthorizationError, CimdFetchError } from "@cloudflare/workers-oauth-provider";
 import { configured, googleToken, handleMcp, seal } from "./blogger.mjs";
 
+// Canonical origin. RFC 9728 metadata is static, so this constant and the
+// BLOGGER_ORIGIN variable must match; readiness stays off until they do.
 const origin = "https://mcp.tecnobyte.es";
-const callback = origin + "/oauth/google/callback";
+const callback = env => env.BLOGGER_ORIGIN + "/oauth/google/callback";
+const enabled = env => configured(env) && env.ENABLE_GOOGLE_OAUTH === "true" && env.BLOGGER_ORIGIN === origin;
 const bloggerScope = "https://www.googleapis.com/auth/blogger";
 const accessScope = "blogger:manage";
 const escape = value => String(value).replace(/[&<>"']/g, char => "&#" + char.charCodeAt(0) + ";");
@@ -16,9 +19,13 @@ function redirect(headers, location) {
 const defaultHandler = {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const ready = configured(env) && env.ENABLE_GOOGLE_OAUTH === "true";
+    const ready = enabled(env);
     if (url.pathname === "/healthz" && request.method === "GET") {
-      return Response.json({status: "ok", googleOAuth: ready ? "enabled" : "pending"});
+      return Response.json({
+        status: "ok",
+        googleOAuth: ready ? "enabled" : "pending",
+        origin: env.BLOGGER_ORIGIN === origin ? "ok" : "mismatch"
+      });
     }
     if (url.pathname === "/" && request.method === "GET") {
       return new Response("Blogger MCP · " + (ready ? "Connect from your MCP client." : "Google OAuth setup pending."), {
@@ -93,7 +100,7 @@ ${client.redirectIsLoopback ? `<p>${t("Only continue if you started this connect
         const pending = await oauth.beginUpstream(approved.request, {data: {verifier}, headers: approved.headers});
         const google = new URL("https://accounts.google.com/o/oauth2/v2/auth");
         google.search = new URLSearchParams({
-          client_id: env.GOOGLE_CLIENT_ID, redirect_uri: callback, response_type: "code",
+          client_id: env.GOOGLE_CLIENT_ID, redirect_uri: callback(env), response_type: "code",
           scope: "openid email " + bloggerScope, access_type: "offline", prompt: "consent select_account",
           state: pending.state, code_challenge: challenge, code_challenge_method: "S256"
         });
@@ -105,7 +112,7 @@ ${client.redirectIsLoopback ? `<p>${t("Only continue if you started this connect
         if (!code || url.searchParams.has("error")) {
           return redirect(pending.headers, authorizationErrorRedirect(pending.request, "access_denied"));
         }
-        const token = await googleToken(env, {code, code_verifier: pending.data.verifier, redirect_uri: callback, grant_type: "authorization_code"});
+        const token = await googleToken(env, {code, code_verifier: pending.data.verifier, redirect_uri: callback(env), grant_type: "authorization_code"});
         if (!token.refresh_token || !token.scope?.split(/\s+/).includes(bloggerScope)) {
           return redirect(pending.headers, authorizationErrorRedirect(pending.request, "access_denied"));
         }
@@ -140,7 +147,7 @@ export default new OAuthProvider({
   apiHandler: {
     async fetch(request, env, ctx) {
       if (!ctx.props?.userId || !ctx.auth?.scope.includes(accessScope)) return new Response(null, {status: 403});
-      if (!configured(env) || env.ENABLE_GOOGLE_OAUTH !== "true") return new Response(null, {status: 503});
+      if (!enabled(env)) return new Response(null, {status: 503});
       return handleMcp(request, env, ctx.props.userId);
     }
   },
