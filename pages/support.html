@@ -1,11 +1,13 @@
 <article lang="en">
 <h1>Support</h1>
 <h2>I cannot connect my Google account</h2>
-<p>Open the <a href="https://tecnobyte-conector-blogger.alpinemotor17.chatgpt.site/">Blogger MCP connection page</a> and select the Google account that has access to your blog. During private testing, the Google account must be registered as a test user.</p>
+<p>Start the connection from your MCP client: add the server <code>https://mcp.tecnobyte.es/mcp</code> and approve the consent page that the client opens. Opening the server address directly in a browser does not connect an account. During private testing, the Google account must be registered as a test user.</p>
 <h2>I cannot save a draft</h2>
 <p>Check that the selected account has permission to write to the blog. If a request times out, check your Blogger drafts before trying again to avoid creating a duplicate.</p>
+<h2>What changes can the plugin make?</h2>
+<p>It can create a page, save a draft and edit a page or post by appending text or replacing its content. It asks for confirmation first, and a new page can be public immediately. Review the blog after every change.</p>
 <h2>Disconnect or change accounts</h2>
-<p>Open the connection page and select <strong>Disconnect account</strong> or <strong>Change Google account</strong>. You can also revoke the app's access from <a href="https://myaccount.google.com/connections">Google Account connections</a>.</p>
+<p>Ask your assistant to disconnect the account; the disconnect tool revokes the token at Google and removes the stored connection. You can also revoke the app's access from <a href="https://myaccount.google.com/connections">Google Account connections</a>. To use another Google account, disconnect and connect again, then choose the other account.</p>
 <h2>Report a problem</h2>
 <p>Use the <a href="https://github.com/wcervini/blogger-mcp">Blogger MCP GitHub repository</a> to report a general issue. Include the action you tried and the error message. Keep passwords, OAuth credentials, tokens and private blog content out of public issues.</p>
 </article>
