@@ -1,20 +1,20 @@
 # Blogger MCP
 
-A Model Context Protocol (MCP) server for listing Blogger blogs and pages and saving posts as drafts from ChatGPT. Each user connects their Google account and grants Blogger access. The server encrypts refresh tokens and associates them with the user's hosting identity.
+A Model Context Protocol (MCP) server for reading and editing Blogger content from an MCP client. Each user connects their Google account with OAuth 2.0 and PKCE; the server stores the refresh token encrypted (AES-GCM).
+
+The implementation lives in [mcp-service](mcp-service/README.md) and deploys to Cloudflare Workers. It lists blogs, pages and posts, reads content, saves drafts, creates pages, edits pages and posts, and disconnects the account.
 
 See [INSTALL](INSTALL) for deployment, [NEWS](NEWS) for release notes, and [Public pages](blogger-mcp-public-pages.md) for the website, support, privacy policy, and terms. The project is licensed under [MIT](LICENSE).
 
-The current Cloudflare deployment is in [mcp-service](mcp-service/README.md). It includes page and post editing, account disconnection, and the bilingual OAuth consent screen.
-
 ## Español
 
-Servidor MCP para consultar blogs y páginas de Blogger y guardar entradas como
-borradores desde ChatGPT. Cada usuario vincula su cuenta de Google y concede el
-permiso de escritura de Blogger. El servidor guarda el token de renovación
-cifrado y asociado a la identidad que proporciona el alojamiento.
+Servidor MCP para leer y editar contenido de Blogger desde un cliente MCP. Cada
+usuario vincula su cuenta de Google con OAuth 2.0 y PKCE; el servidor guarda el
+token de renovación cifrado (AES-GCM).
 
-Lee [INSTALL](INSTALL) para desplegar una instancia y [NEWS](NEWS) para conocer
-el estado de la versión. El código se distribuye bajo la licencia MIT. Consulta
-[COPYING](COPYING).
+La implementación está en [mcp-service](mcp-service/README.md) y se despliega en
+Cloudflare Workers. Lista blogs, páginas y entradas, lee contenido, guarda
+borradores, crea páginas, edita páginas y entradas y desconecta la cuenta.
 
-El despliegue actual de Cloudflare está en [mcp-service](mcp-service/README.md) e incluye edición de contenido, desconexión de cuenta y consentimiento OAuth bilingüe.
+Lee [INSTALL](INSTALL) para desplegar y [NEWS](NEWS) para conocer el estado de
+la versión. El código se distribuye bajo la licencia MIT. Consulta [COPYING](COPYING).

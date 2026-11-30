@@ -1,3 +1,21 @@
+1.0.0
+
+* Cloudflare Worker in mcp-service with MCP OAuth (CIMD) and a bilingual consent screen.
+* List blogs, pages and posts; read the content of a page or post.
+* Save drafts, create pages and edit pages and posts, with explicit confirmation.
+* Disconnect a Google account and revoke its token.
+* Per-user rate limit and encrypted refresh tokens in D1.
+
+ESPAÑOL
+
+1.0.0
+
+* Worker de Cloudflare en mcp-service con OAuth del MCP (CIMD) y consentimiento bilingüe.
+* Lista blogs, páginas y entradas; lee el contenido de una página o entrada.
+* Guarda borradores, crea páginas y edita páginas y entradas con confirmación explícita.
+* Desvincula la cuenta de Google y revoca su token.
+* Límite de peticiones por usuario y tokens cifrados en D1.
+
 0.1.0
 
 * List Blogger blogs and pages.
