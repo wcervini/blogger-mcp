@@ -16,7 +16,7 @@
 .top{border-bottom:1px solid var(--line)}.top .wrap,.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1rem}.brand{font-weight:800;letter-spacing:-.04em;text-decoration:none;font-size:1.25rem}.brand::before{content:'B';display:inline-grid;place-items:center;width:1.75rem;height:1.75rem;margin-right:.5rem;background:var(--accent);color:var(--bg);border-radius:5px}.nav,.controls,.actions{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}.nav a,.footer a{text-underline-offset:.22em}
 .hero{padding:clamp(3.5rem,10vw,7.5rem) 0}.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(2rem,6vw,5rem)}
 h1,h2,h3{line-height:1.08;letter-spacing:-.045em;margin:0 0 1rem}h1{font-size:clamp(3rem,7.5vw,6rem);max-width:12ch}h2{font-size:clamp(2rem,4.8vw,3.4rem)}h3{font-size:1.4rem}.accent{color:var(--accent)}.lead{color:var(--muted);max-width:42ch;font-size:1.12rem}.actions{margin-top:1.6rem}.primary,.secondary{display:inline-block;text-decoration:none;font-weight:700}.primary{background:var(--accent);color:var(--bg);border-radius:8px;padding:.65rem .95rem}.note{color:var(--muted);font-size:.92rem}code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.15em .4em;overflow-wrap:anywhere}
-.demo,.card{border:1px solid var(--line);border-radius:16px;padding:1.5rem;background:var(--tile)}.demo{background:var(--panel);padding:clamp(1rem,4vw,2.5rem)}.demo blockquote{margin:0 0 1rem;background:var(--tile);border-radius:10px;padding:1rem}.demo p{margin:0;color:var(--muted)}.features{background:var(--panel);padding:4rem 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.card p{margin-bottom:0;color:var(--muted)}.faq,.article{padding:4rem 0}.article{max-width:75ch}.home-article{display:none}.static-pages:empty{display:none}.static-pages:has(article) + .section{display:none}.article h1{font-size:clamp(2.5rem,6vw,4rem);max-width:none}.article h2{font-size:1.65rem;margin-top:2rem}.faq details{border-bottom:1px solid var(--line);padding:1rem 0}.faq summary{font-weight:700;cursor:pointer}.footer{background:#232320;color:#fff8eb}.footer a{color:inherit}
+.demo,.card{border:1px solid var(--line);border-radius:16px;padding:1.5rem;background:var(--tile)}.demo{background:var(--panel);padding:clamp(1rem,4vw,2.5rem)}.demo blockquote{margin:0 0 1rem;background:var(--tile);border-radius:10px;padding:1rem}.demo p{margin:0;color:var(--muted)}.features{background:var(--panel);padding:4rem 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.card p{margin-bottom:0;color:var(--muted)}.faq,.article{padding:4rem 0}.article{max-width:75ch}.home-article{display:none}.tip{padding:0 0 3rem;text-align:center}.static-pages:empty{display:none}.static-pages:has(article) + .section{display:none}.article h1{font-size:clamp(2.5rem,6vw,4rem);max-width:none}.article h2{font-size:1.65rem;margin-top:2rem}.faq details{border-bottom:1px solid var(--line);padding:1rem 0}.faq summary{font-weight:700;cursor:pointer}.footer{background:#232320;color:#fff8eb}.footer a{color:inherit}
 @media(max-width:720px){.hero-grid,.cards{grid-template-columns:1fr}.top .wrap{align-items:flex-start}.top .nav{order:3;width:100%}.controls{gap:.35rem}}
 ]]></b:skin>
 </head>
@@ -53,86 +53,13 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.045em;margin:0 0 1rem}h1{font-size:cl
 <details><summary><span data-en=''>Will it publish a post?</span><span data-es=''>&#191;Publicará una entrada?</span></summary><p><span data-en=''>No. New posts are always saved as drafts. Creating a page can make it public immediately, so review it in Blogger.</span><span data-es=''>No. Las entradas nuevas se guardan siempre como borradores. Crear una página puede publicarla de inmediato, así que revísala en Blogger.</span></p></details>
 <details><summary><span data-en=''>How do I disconnect?</span><span data-es=''>&#191;Cómo desvinculo mi cuenta?</span></summary><p><span data-en=''>Ask your assistant to disconnect the account; the disconnect tool revokes the token at Google and removes the stored connection. You can also revoke access in Google Account connections.</span><span data-es=''>Pide a tu asistente que desconecte la cuenta; la herramienta de desconexión revoca el token en Google y elimina la conexión guardada. También puedes revocar el acceso en Conexiones de la cuenta de Google.</span></p></details>
 </section>
+<section class='wrap tip' aria-label='Support'>
+<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="underghroup" data-color="#5F7FFF" data-emoji="" data-font="Lato" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
+</section>
 </main>
 </b:if>
 
 <b:tag class='wrap article' cond='!data:view.isHomepage' name='main'>
-<b:if cond='data:view.isHomepage'><div class='wrap article home-article'/></b:if>
-<b:if cond='!data:view.isHomepage'>
-<div class='static-pages'>
-<b:if cond='data:blog.pageName == &quot;Blogger MCP&quot;'>
-<article data-en=''><h1>Blogger MCP</h1><p>Connect your Google account to read and edit your Blogger content from your MCP client. Blogger MCP is free to use and has no in-plugin purchases.</p>
-<h2>What you can do</h2>
-<ul><li>List the blogs linked to your Google account.</li><li>List the pages and posts of a blog.</li><li>Read the title and HTML content of a page or post.</li><li>Save a new post as a draft.</li><li>Create a page.</li><li>Edit an existing page or post, appending text or replacing the content.</li><li>Disconnect the account and revoke the stored token.</li></ul>
-<h2>Connect your account</h2>
-<ol><li>Add the MCP server <code>https://mcp.tecnobyte.es/mcp</code> as a connector in your MCP client.</li><li>Your client opens the Blogger MCP consent page. Review it and select <strong>Continue with Google</strong>.</li><li>Choose the Google account you use for Blogger and approve the Blogger permission.</li><li>Return to the client and ask &#8220;List my Blogger blogs&#8221; or &#8220;Save this text as a draft in my blog.&#8221;</li></ol>
-<p>The plugin asks for confirmation before creating or editing content, because a new page can be public immediately.</p>
-<p>Blogger MCP is currently in private testing. Walter Cervini Colli develops and maintains the plugin.</p></article>
-<article data-es=''><h1>Blogger MCP</h1><p>Conecta tu cuenta de Google para leer y editar tu contenido de Blogger desde tu cliente MCP. Blogger MCP es gratuito y no tiene compras dentro del complemento.</p>
-<h2>Qué puedes hacer</h2>
-<ul><li>Listar los blogs vinculados a tu cuenta de Google.</li><li>Listar las páginas y entradas de un blog.</li><li>Leer el título y el contenido HTML de una página o entrada.</li><li>Guardar una entrada nueva como borrador.</li><li>Crear una página.</li><li>Editar una página o entrada existente, añadiendo texto o sustituyendo el contenido.</li><li>Desvincular la cuenta y revocar el token guardado.</li></ul>
-<h2>Conecta tu cuenta</h2>
-<ol><li>Añade el servidor MCP <code>https://mcp.tecnobyte.es/mcp</code> como conector en tu cliente MCP.</li><li>El cliente abre la página de consentimiento de Blogger MCP. Revísala y selecciona <strong>Continuar con Google</strong>.</li><li>Elige la cuenta de Google que usas en Blogger y aprueba el permiso de Blogger.</li><li>Vuelve al cliente y pide &#171;Lista mis blogs de Blogger&#187; o &#171;Guarda este texto como borrador en mi blog&#187;.</li></ol>
-<p>El complemento pide confirmación antes de crear o editar contenido, porque una página nueva puede quedar pública de inmediato.</p>
-<p>Blogger MCP está en pruebas privadas. Lo desarrolla y mantiene Walter Cervini Colli.</p></article>
-</b:if>
-<b:if cond='data:blog.pageName == &quot;Support&quot;'>
-<article data-en=''><h1>Support</h1><h2>I cannot connect my Google account</h2>
-<p>Start the connection from your MCP client: add the server <code>https://mcp.tecnobyte.es/mcp</code> and approve the consent page that the client opens. Opening the server address directly in a browser does not connect an account. During private testing, the Google account must be registered as a test user.</p>
-<h2>I cannot save a draft</h2>
-<p>Check that the selected account has permission to write to the blog. If a request times out, check your Blogger drafts before trying again to avoid creating a duplicate.</p>
-<h2>What changes can the plugin make?</h2>
-<p>It can create a page, save a draft and edit a page or post by appending text or replacing its content. It asks for confirmation first, and a new page can be public immediately. Review the blog after every change.</p>
-<h2>Disconnect or change accounts</h2>
-<p>Ask your assistant to disconnect the account; the disconnect tool revokes the token at Google and removes the stored connection. You can also revoke the app&#39;s access from <a href='https://myaccount.google.com/connections'>Google Account connections</a>. To use another Google account, disconnect and connect again, then choose the other account.</p>
-<h2>Report a problem</h2>
-<p>Use the <a href='https://github.com/wcervini/blogger-mcp'>Blogger MCP GitHub repository</a> to report a general issue. Include the action you tried and the error message. Keep passwords, OAuth credentials, tokens and private blog content out of public issues.</p></article>
-<article data-es=''><h1>Soporte</h1><h2>No puedo conectar mi cuenta de Google</h2>
-<p>Inicia la conexión desde tu cliente MCP: añade el servidor <code>https://mcp.tecnobyte.es/mcp</code> y aprueba la página de consentimiento que abre el cliente. Abrir la dirección del servidor en el navegador no conecta ninguna cuenta. Durante las pruebas, la cuenta de Google debe estar registrada como usuaria de prueba.</p>
-<h2>No puedo guardar un borrador</h2>
-<p>Comprueba que la cuenta elegida tiene permiso de escritura en el blog. Si una solicitud agota el tiempo de espera, revisa tus borradores en Blogger antes de reintentar para no crear un duplicado.</p>
-<h2>Qué cambios puede hacer el complemento</h2>
-<p>Puede crear una página, guardar un borrador y editar una página o entrada añadiendo texto o sustituyendo su contenido. Pide confirmación antes de hacerlo y una página nueva puede quedar pública de inmediato. Revisa el blog después de cada cambio.</p>
-<h2>Desvincular o cambiar de cuenta</h2>
-<p>Pide a tu asistente que desconecte la cuenta; la herramienta de desconexión revoca el token en Google y elimina la conexión guardada. También puedes revocar el acceso en <a href='https://myaccount.google.com/connections'>Conexiones de la cuenta de Google</a>. Para usar otra cuenta de Google, desconecta y vuelve a conectar eligiendo la otra cuenta.</p>
-<h2>Informar de un problema</h2>
-<p>Usa el <a href='https://github.com/wcervini/blogger-mcp'>repositorio de Blogger MCP en GitHub</a> para comunicar una incidencia general. Indica la acción que intentaste y el mensaje de error. No incluyas contraseñas, credenciales OAuth, tokens ni contenido privado del blog en incidencias públicas.</p></article>
-</b:if>
-<b:if cond='data:blog.pageName == &quot;Privacy Policy&quot;'>
-<article data-en=''><h1>Privacy Policy</h1><p>Walter Cervini Colli operates Blogger MCP. This policy describes how the plugin handles data when you connect a Blogger account and use its tools.</p>
-<h2>Account connection</h2>
-<p>Google asks you to grant Blogger access. The plugin uses Google&#39;s authorization code to obtain an access token and a refresh token. It stores the refresh token encrypted, associates it with your Google account identifier, and records the account email so you can tell which account is connected. The plugin uses the token to obtain access tokens for requests to Blogger.</p>
-<h2>Blog information and content</h2>
-<p>When you ask for a list of blogs, pages or posts, the plugin retrieves their identifiers, names or titles, links and status from Blogger and returns them to your client. When you read a page or post, it returns the stored title and HTML content. When you create or edit content, it sends the blog identifier, the title and the content you approved to Blogger. Blogger stores the result in the selected blog. Your MCP client and Google handle data through their respective services.</p>
-<h2>Disconnecting and revoking access</h2>
-<p>The plugin keeps the encrypted refresh token while your account is linked. Using the disconnect tool removes the stored connection and any pending authorization requests for your account, and revokes the token at Google. You can separately revoke the permission through <a href='https://myaccount.google.com/connections'>Google Account connections</a>. Drafts and pages already created remain in your Blogger account and can be managed there.</p></article>
-<article data-es=''><h1>Política de privacidad</h1><p>Walter Cervini Colli opera Blogger MCP. Esta política describe cómo el complemento trata los datos cuando conectas una cuenta de Blogger y usas sus herramientas.</p>
-<h2>Conexión de la cuenta</h2>
-<p>Google te pide conceder acceso a Blogger. El complemento usa el código de autorización de Google para obtener un token de acceso y un token de renovación. Guarda el token de renovación cifrado, lo asocia al identificador de tu cuenta de Google y registra el correo de esa cuenta para indicar cuál está conectada. Usa ese token para obtener acceso a Blogger.</p>
-<h2>Información del blog y contenido</h2>
-<p>Cuando pides una lista de blogs, páginas o entradas, el complemento obtiene de Blogger sus identificadores, nombres o títulos, enlaces y estado, y los devuelve a tu cliente. Cuando lees una página o entrada, devuelve el título y el contenido HTML guardados. Cuando creas o editas contenido, envía a Blogger el identificador del blog, el título y el contenido que aprobaste. Blogger guarda el resultado en el blog elegido. Tu cliente MCP y Google tratan los datos según sus propios servicios.</p>
-<h2>Desvinculación y revocación del acceso</h2>
-<p>El complemento conserva el token de renovación cifrado mientras tu cuenta está vinculada. Al usar la herramienta de desconexión se elimina la conexión guardada, se revoca el token en Google y se descartan las solicitudes de autorización pendientes. También puedes revocar el permiso en <a href='https://myaccount.google.com/connections'>Conexiones de la cuenta de Google</a>. Los borradores y las páginas ya creados permanecen en tu cuenta de Blogger y puedes gestionarlos allí.</p></article>
-</b:if>
-<b:if cond='data:blog.pageName == &quot;Terms of Service&quot;'>
-<article data-en=''><h1>Terms of Service</h1><p>Blogger MCP is a free plugin maintained by Walter Cervini Colli. It helps you list, read, create and edit Blogger pages and posts through your MCP client.</p>
-<h2>Using the plugin</h2>
-<p>Use Blogger MCP only with accounts and blogs you are authorized to access. You are responsible for the content you ask the plugin to save or change and for complying with the rules that apply to it. Google and OpenAI provide their services under their own terms.</p>
-<h2>Changes to your blog</h2>
-<p>The plugin can create pages and drafts and edit existing pages and posts. Creating a page can publish it immediately. The plugin asks for confirmation before creating or editing content; review the result in Blogger after every change. If your client does not confirm a write, check Blogger before repeating the request.</p>
-<h2>Disconnecting</h2>
-<p>You can stop using Blogger MCP at any time. Use the disconnect tool in your MCP client to disconnect the account, or revoke the permission in Google Account settings.</p></article>
-<article data-es=''><h1>Términos del servicio</h1><p>Blogger MCP es un complemento gratuito mantenido por Walter Cervini Colli. Te ayuda a listar, leer, crear y editar páginas y entradas de Blogger desde tu cliente MCP.</p>
-<h2>Uso del complemento</h2>
-<p>Usa Blogger MCP solo con cuentas y blogs a los que estés autorizado a acceder. Eres responsable del contenido que pidas guardar o modificar y de cumplir las normas que se le apliquen. Google y OpenAI prestan sus servicios conforme a sus propias condiciones.</p>
-<h2>Cambios en tu blog</h2>
-<p>El complemento puede crear páginas y borradores y editar páginas y entradas existentes. Crear una página puede publicarla de inmediato. Pide confirmación antes de crear o editar contenido; revisa el resultado en Blogger después de cada cambio. Si tu cliente no confirma la escritura, comprueba Blogger antes de repetir la solicitud.</p>
-<h2>Desvinculación</h2>
-<p>Puedes dejar de usar Blogger MCP en cualquier momento. Usa la herramienta de desconexión de tu cliente MCP para desvincular la cuenta o revoca el permiso en la configuración de tu cuenta de Google.</p></article>
-</b:if>
-</div>
-</b:if>
-
 <b:section id='main' maxwidgets='1' showaddelement='no'>
   <b:widget id='Blog1' locked='true' title='Entradas del blog' type='Blog' version='2' visible='true'>
     <b:widget-settings>
@@ -156,7 +83,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.045em;margin:0 0 1rem}h1{font-size:cl
     </b:widget-settings>
     <b:includable id='main'>
 <b:if cond='!data:view.isHomepage'>
-<div class='posts-list'><b:loop values='data:posts' var='post'><article><h1><data:post.title/></h1><data:post.body/></article></b:loop></div>
+<div class='posts-list'><b:loop values='data:posts' var='post'><article><b:if cond='!data:view.isPage'><h1><data:post.title/></h1></b:if><data:post.body/></article></b:loop></div>
 </b:if>
 </b:includable>
     <b:includable id='aboutPostAuthor'>
