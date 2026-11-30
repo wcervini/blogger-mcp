@@ -18,22 +18,26 @@ const tools = [
   {
     name: "listar_blogs",
     description: "Lista los blogs de la cuenta de Google que tú has conectado.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    inputSchema: { type: "object", properties: { token_pagina: { type: "string", maxLength: 2048 } }, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true }
   },
   {
     name: "listar_paginas",
     description: "Lista títulos y enlaces de páginas de uno de tus blogs.",
-    inputSchema: { type: "object", properties: { blog_id: blogId }, required: ["blog_id"], additionalProperties: false },
+    inputSchema: {
+      type: "object",
+      properties: { blog_id: blogId, token_pagina: { type: "string", maxLength: 2048 } },
+      required: ["blog_id"], additionalProperties: false
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true }
   },
   {
     name: "crear_borrador",
-    description: "Guarda una entrada como borrador en el blog indicado. Pide autorización explícita para crear el borrador.",
+    description: "Guarda una entrada como borrador en el blog indicado. Pide autorización explícita para el título y el contenido, y envía confirmar: true.",
     inputSchema: {
       type: "object",
-      properties: { blog_id: blogId, titulo: { type: "string", maxLength: 200 }, contenido: { type: "string", maxLength: 30000 } },
-      required: ["blog_id", "titulo", "contenido"], additionalProperties: false
+      properties: { blog_id: blogId, titulo: titleField, contenido: contentField, confirmar: confirmation },
+      required: ["blog_id", "titulo", "contenido", "confirmar"], additionalProperties: false
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true }
   },
@@ -66,14 +70,6 @@ export function configured(env) {
   return Boolean(/^https:\/\/[^/]+$/.test(env.BLOGGER_ORIGIN ?? "") && env.DB && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && /^[a-f0-9]{64}$/.test(env.BLOGGER_TOKEN_KEY ?? ""));
 }
 
-function randomHex(size) {
-  return [...crypto.getRandomValues(new Uint8Array(size))].map(n => n.toString(16).padStart(2, "0")).join("");
-}
-
-function base64url(bytes) {
-  return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
-}
-
 async function encryptionKey(env) {
   const bytes = Uint8Array.from(env.BLOGGER_TOKEN_KEY.match(/../g), hex => parseInt(hex, 16));
   return crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["encrypt", "decrypt"]);
@@ -103,10 +99,6 @@ export async function googleToken(env, fields) {
   const result = await response.json();
   if (typeof result.access_token !== "string") throw new Error("Google no devolvió un token de acceso.");
   return result;
-}
-
-function redirect(location) {
-  return new Response(null, { status: 303, headers: { Location: location, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
 }
 
 function escaped(text) {
@@ -145,6 +137,7 @@ async function bloggerRequest(accessToken, path, method = "GET", body) {
     options.body = JSON.stringify(body);
   }
   const result = await fetch("https://www.googleapis.com/blogger/v3/" + path, options);
+  if (result.status === 401) throw new Error("Google rechazó el token de acceso. Vuelve a conectar tu cuenta.");
   if (result.status === 403) throw new Error("Google o Blogger denegó la operación. Revisa tu rol en ese blog y los permisos de la aplicación.");
   if (!result.ok) throw new Error(`Blogger devolvió HTTP ${result.status}.`);
   return result.json();
@@ -152,6 +145,11 @@ async function bloggerRequest(accessToken, path, method = "GET", body) {
 
 function validText(value, max) {
   return typeof value === "string" && value.trim() && value.length <= max;
+}
+
+const statusLabels = { LIVE: "publicado", DRAFT: "borrador", SCHEDULED: "programado" };
+function statusLabel(status) {
+  return statusLabels[status] ?? status;
 }
 
 async function callTool(params, env, user) {
@@ -169,7 +167,7 @@ async function callTool(params, env, user) {
   const page = name.endsWith("_pagina");
   const id = page ? args.pagina_id : args.entrada_id;
   if ((edit || read) && (typeof id !== "string" || !/^\d{1,30}$/.test(id))) throw new Error("Introduce un ID de página o entrada válido.");
-  if ((createPage || edit) && args.confirmar !== true) throw new Error("Confirma explícitamente el cambio en Blogger.");
+  if ((createPage || edit || isDraft) && args.confirmar !== true) throw new Error("Confirma explícitamente el cambio en Blogger.");
   if (isDraft || createPage || edit) {
     const titleRequired = !edit || args.titulo !== undefined;
     const contentRequired = !edit || args.contenido !== undefined;
@@ -180,7 +178,7 @@ async function callTool(params, env, user) {
     }
   }
   if (edit && args.modo !== undefined && !["agregar", "reemplazar"].includes(args.modo)) throw new Error("Modo de edición inválido.");
-  if (name === "listar_entradas" && args.token_pagina !== undefined &&
+  if (["listar_blogs", "listar_paginas", "listar_entradas"].includes(name) && args.token_pagina !== undefined &&
       (typeof args.token_pagina !== "string" || args.token_pagina.length > 2048)) throw new Error("Token de paginación inválido.");
   if (!configured(env)) throw new Error("Falta configurar el cliente OAuth de Google para el complemento.");
   const connection = await env.DB.prepare("SELECT encrypted_token, revocation_pending FROM blogger_connections WHERE user_id = ?").bind(user).first();
@@ -211,19 +209,26 @@ async function callTool(params, env, user) {
     const data = edit
       ? await api(`${target}?fields=${fields}`, "PATCH", body)
       : await api(isDraft ? `${resource}?isDraft=true&fields=${fields}` : `blogs/${blog}/pages?fields=${fields}`, "POST", body);
-    return { id: data.id, titulo: data.title, url: data.url, estado: isDraft ? "borrador" : data.status };
+    return { id: data.id, titulo: data.title, url: data.url, estado: isDraft ? "borrador" : statusLabel(data.status) };
   }
-  const postsQuery = new URLSearchParams({ view: "ADMIN", fetchBodies: "false", maxResults: "25", fields: "items(id,title,url,status),nextPageToken" });
-  if (args.token_pagina) postsQuery.set("pageToken", args.token_pagina);
-  const paths = {
-    listar_blogs: "users/self/blogs?fields=items(id,name,url)",
-    listar_paginas: `blogs/${blog}/pages?maxResults=25&fetchBodies=false&fields=items(id,title,url),nextPageToken`,
-    listar_entradas: `blogs/${blog}/posts?${postsQuery}`
+  const listFields = {
+    listar_blogs: "items(id,name,url)",
+    listar_paginas: "items(id,title,url)",
+    listar_entradas: "items(id,title,url,status)"
   };
-  const data = await api(paths[name]);
+  const listQuery = new URLSearchParams({ maxResults: "25", fields: listFields[name] + ",nextPageToken" });
+  if (name === "listar_entradas") listQuery.set("view", "ADMIN");
+  if (name === "listar_paginas" || name === "listar_entradas") listQuery.set("fetchBodies", "false");
+  if (args.token_pagina) listQuery.set("pageToken", args.token_pagina);
+  const paths = {
+    listar_blogs: "users/self/blogs",
+    listar_paginas: `blogs/${blog}/pages`,
+    listar_entradas: `blogs/${blog}/posts`
+  };
+  const data = await api(`${paths[name]}?${listQuery}`);
   return {
     items: data.items ?? [], hay_mas: Boolean(data.nextPageToken),
-    ...(name === "listar_entradas" && data.nextPageToken ? { token_pagina: data.nextPageToken } : {})
+    ...(data.nextPageToken ? { token_pagina: data.nextPageToken } : {})
   };
 }
 
@@ -253,10 +258,15 @@ export async function handleMcp(request, env, user) {
     case "tools/call":
       if (!user) return new Response(null, { status: 401 });
       const minute = Math.floor(Date.now() / 60000);
-      const bucket = await env.DB.prepare(
-        "INSERT INTO blogger_rate_limits (user_id, minute, calls) VALUES (?, ?, 1) ON CONFLICT(user_id) DO UPDATE SET minute = excluded.minute, calls = CASE WHEN minute = excluded.minute THEN calls + 1 ELSE 1 END RETURNING calls"
-      ).bind(user, minute).first();
-      if (bucket.calls > 20) {
+      let bucket;
+      try {
+        bucket = await env.DB.prepare(
+          "INSERT INTO blogger_rate_limits (user_id, minute, calls) VALUES (?, ?, 1) ON CONFLICT(user_id) DO UPDATE SET minute = excluded.minute, calls = CASE WHEN minute = excluded.minute THEN calls + 1 ELSE 1 END RETURNING calls"
+        ).bind(user, minute).first();
+      } catch {
+        return reply({ error: { code: -32603, message: "No se pudo comprobar el límite de peticiones." } });
+      }
+      if ((bucket?.calls ?? 0) > 20) {
         return Response.json({jsonrpc: "2.0", id: message.id ?? null, error: {code: -32000, message: "Too many requests."}}, {
           status: 429, headers: {"Retry-After": String(60 - Math.floor(Date.now() / 1000) % 60), "Cache-Control": "no-store"}
         });
