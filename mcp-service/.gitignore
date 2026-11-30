@@ -1,0 +1,6 @@
+node_modules/
+worker.bundle.mjs
+.env
+.env.*
+.dev.vars
+.dev.vars.*

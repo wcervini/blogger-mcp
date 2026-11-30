@@ -1,0 +1,11 @@
+# Cloudflare MCP service
+
+The deployed MCP endpoint is https://mcp.tecnobyte.es/mcp. This Worker handles MCP OAuth with CIMD, connects individual Google accounts, and stores encrypted Google refresh tokens in D1. It can list blogs, read and edit pages and posts, create pages, save draft posts, and disconnect a Google account.
+
+Run `npm ci` and `npm run build` from this directory. Deploy `worker.bundle.mjs` as an ES module with the `global_fetch_strictly_public` compatibility flag. Bind the OAuth KV namespace as `OAUTH_KV` and the database as `DB`. Apply the SQL migrations in order, once per database. Use a separate database for this Worker.
+
+Enable Blogger API in Google Cloud and register `https://mcp.tecnobyte.es/oauth/google/callback` on the Google web OAuth client. Set `BLOGGER_ORIGIN` to `https://mcp.tecnobyte.es` and configure `GOOGLE_CLIENT_ID`. Store `GOOGLE_CLIENT_SECRET` and a stable 32-byte hexadecimal `BLOGGER_TOKEN_KEY` as Worker secrets. Set `ENABLE_GOOGLE_OAUTH=true` when the configuration is ready. `/healthz` reports whether Google OAuth is enabled.
+
+## Español
+
+El Worker de Cloudflare permite conectar cuentas de Google, crear y editar páginas, consultar y editar entradas, guardar borradores y revocar la conexión. Ejecuta `npm ci` y `npm run build` desde esta carpeta. Usa las vinculaciones, variables y URI de retorno indicadas arriba.
