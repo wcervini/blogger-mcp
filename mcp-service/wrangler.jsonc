@@ -1,0 +1,25 @@
+{
+  // Despliegue del servicio MCP de Blogger.
+  // Los secretos (BLOGGER_TOKEN_KEY, GOOGLE_CLIENT_SECRET) no viven aquí:
+  // se gestionan con `wrangler secret put` y se conservan entre despliegues.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blogger-mcp-service",
+  "main": "worker.mjs",
+  "minify": true,
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    "BLOGGER_ORIGIN": "https://mcp.tecnobyte.es",
+    "ENABLE_GOOGLE_OAUTH": "true",
+    "GOOGLE_CLIENT_ID": "953381080810-vnlgbak84fgc82bmg9g6f9l877610tji.apps.googleusercontent.com"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "blogger-mcp-service", "database_id": "c658ce36-e812-4a0a-9af6-7ce688dbd49c" }
+  ],
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV", "id": "4822b1dbb06643d1b85580ffa6a88fa7" }
+  ]
+}
